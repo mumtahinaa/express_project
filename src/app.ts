@@ -11,6 +11,7 @@ import { authRoute } from "./modulers/auth/auth.route";
 import logger from "./middleware/logger";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 const app: Application = express();
 var corsOptions = {
@@ -20,6 +21,7 @@ var corsOptions = {
 
 // app.use(cors()); //built-in middleware function in Express. It enables Cross-Origin Resource Sharing (CORS) for all routes and origins.
 app.use(cors(corsOptions));
+app.use(cookieParser());
 app.use(express.json()); //built-in middleware function in Express. It parses incoming requests with JSON payloads and is based on body-parser.
 app.use(express.text()); //built-in middleware function in Express. It parses incoming requests with text payloads and is based on body-parser.
 app.use(express.urlencoded({ extended: true })); //built-in middleware function in Express. It parses incoming requests with URL-encoded payloads and is based on body-parser.
