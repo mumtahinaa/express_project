@@ -50,9 +50,9 @@ const auth = (...roles: Role[]) => {
           message: "Unauthorized access!!",
         });
       }
-
+      
+      // global namespace as req has no user
       req.user = decode;
-      // console.log(req.user);
       next();
     } catch (error) {
       next(error);
